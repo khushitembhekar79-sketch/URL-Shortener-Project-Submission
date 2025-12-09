@@ -1,0 +1,142 @@
+/* --- Global Reset and Variables --- */
+:root {
+    --primary-color: #1a73e8; /* Google Blue */
+    --secondary-color: #2c3e50; /* Dark gray for text */
+    --background-color: #f0f2f5; /* Light gray background */
+    --success-color: #34a853; /* Green for success */
+    --error-color: #ea4335; /* Red for errors */
+    --border-color: #dadce0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* --- Container and Header --- */
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-size: 2em;
+    font-weight: 600;
+}
+
+/* --- Form Styling --- */
+#shortener-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#long-url {
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#long-url:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+    outline: none;
+}
+
+#submit-button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#submit-button:hover {
+    background-color: #145db9;
+}
+
+/* --- Result and Message Display --- */
+.hidden {
+    display: none !important;
+}
+
+#result-container {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #e8f0fe; /* Light blue background for results */
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    text-align: left;
+}
+
+#result-container p {
+    margin-bottom: 5px;
+    color: var(--secondary-color);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+#short-url-link {
+    font-weight: 600;
+    color: var(--success-color);
+    text-decoration: none;
+    word-wrap: break-word;
+    display: block;
+    font-size: 1.1em;
+}
+
+#short-url-link:hover {
+    text-decoration: underline;
+}
+
+#error-message {
+    color: var(--error-color);
+    margin-top: 15px;
+    font-weight: 500;
+    padding: 10px;
+    border: 1px solid var(--error-color);
+    border-radius: 4px;
+    background-color: #fce8e6; /* Light red background for error */
+}
+
+/* --- Responsiveness for smaller screens --- */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    #long-url, #submit-button {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
